@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+
+<div class="admin-container">
+  <h1>Admin panel</h1>
+
+  <section class="section">
+    <h2>Users</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.email }}</td>
+          <td>
+            <span class="role" [class.admin]="user.role === 'ADMIN'">
+              {{ user.role }}
+            </span>
+          </td>
+          <td>
+            <span class="status" [class.disabled]="user.status === 'disabled'">
+              {{ user.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>System status</h2>
+
+    <ul>
+      <li>✔ Authentication: enabled</li>
+      <li>✔ Guards: active</li>
+      <li>✔ Mock backend: ON</li>
+    </ul>
+  </section>
+</div>

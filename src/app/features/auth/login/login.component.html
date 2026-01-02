@@ -1,0 +1,38 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Welcome back</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <input
+          type="email"
+          placeholder="Email"
+          formControlName="email"
+        />
+      </div>
+
+      <div class="field password-field">
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    placeholder="Password"
+    formControlName="password"
+  />
+
+  <span class="toggle" (click)="togglePassword()">
+    {{ showPassword ? 'Hide' : 'Show' }}
+  </span>
+</div>
+
+      <div class="error" *ngIf="error">{{ error }}</div>
+
+      <button type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+      <p class="link">
+        No account?
+        <a routerLink="/auth/register">Create one</a>
+      </p>
+    </form>
+  </div>
+</div>

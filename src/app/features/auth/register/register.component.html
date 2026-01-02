@@ -1,0 +1,45 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create account</h2>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+            <div class="field">
+                <input type="email" placeholder="Email" formControlName="email" />
+                <small *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+                    Invalid email
+                </small>
+            </div>
+
+            <div class="field">
+                <input type="password" placeholder="Password (min 8 chars)" formControlName="password" />
+                <div class="password-strength" *ngIf="passwordStrength">
+                    <span [class.weak]="passwordStrength === 'weak'" [class.medium]="passwordStrength === 'medium'"
+                        [class.strong]="passwordStrength === 'strong'">
+                        Password strength: {{ passwordStrength }}
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="field">
+                <input type="password" placeholder="Confirm password" formControlName="confirmPassword" />
+
+                <small *ngIf="form.errors?.['passwordMismatch']">
+                    Passwords do not match
+                </small>
+
+            </div>
+
+            <div class="error" *ngIf="error">{{ error }}</div>
+
+            <button type="submit" [disabled]="form.invalid || loading">
+                {{ loading ? 'Creating...' : 'Register' }}
+            </button>
+
+            <p class="link">
+                Already have an account?
+                <a routerLink="/auth/login">Login</a>
+            </p>
+        </form>
+    </div>
+</div>

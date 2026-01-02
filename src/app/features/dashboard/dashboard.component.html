@@ -1,0 +1,40 @@
+<app-navbar></app-navbar>
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Dashboard</h1>
+
+    <!-- <button class="logout" (click)="logout()">
+      Logout
+    </button> -->
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <h3>User information</h3>
+
+      <p><strong>Email:</strong> {{ user?.email }}</p>
+      <p><strong>Role:</strong> {{ user?.role }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Quick actions</h3>
+
+      <ul>
+        <li>✔ Authentication ready</li>
+        <li>✔ Guards enabled</li>
+        <li>✔ Mock backend active</li>
+      </ul>
+
+      <p class="hint">
+        This dashboard is a base layout. Extend it with your own features.
+      </p>
+    </div>
+  </section>
+
+  <section class="admin-hint" *ngIf="user?.role === 'ADMIN'">
+    <p>
+      👑 You are logged in as <strong>ADMIN</strong>.
+      Admin features can be enabled.
+    </p>
+  </section>
+</div>

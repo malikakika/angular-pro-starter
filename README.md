@@ -1,59 +1,181 @@
-# AngularProStarter
+# 🚀 Angular Pro Starter
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+> **Angular Pro Starter** is a production-ready Angular application starter designed with modern best practices: standalone architecture, authentication, role-based access, testing, and Dockerized deployment with NGINX.
 
-## Development server
+This project is ideal as:
+- a **portfolio project**
+- a **real-world Angular starter**
+- a base for **enterprise or SaaS applications**
 
-To start a local development server, run:
+---
 
+## 🚀 Quick Start
+
+### Run locally
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### Run with Docker
 ```bash
-ng generate component component-name
+docker compose up --build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
+## ✨ Features
+
+### 🔐 Authentication & Security
+- Login & Register pages
+- Password strength indicator
+- Show / hide password
+- Mock authentication mode (no backend required)
+- AuthGuard & AdminGuard
+- Role-based access (USER / ADMIN)
+
+### 🧭 Application Structure
+- Angular **standalone components** (Angular 17+)
+- Clean folder architecture
+- Shared components (Navbar)
+- Dashboard & Admin panel
+- Ready for backend integration
+
+### 🧪 Testing
+- Unit tests for:
+  - AuthService
+  - Guards
+  - Login flow
+- Router testing with modern `provideRouter`
+- Stable and meaningful tests (no legacy hacks)
+
+### 🐳 Production & Deployment
+- Angular production build
+- **Docker multi-stage build**
+- **NGINX** configured for SPA routing
+- SSR / prerender compatible build
+- One command to run in production
+
+---
+
+## 🛠️ Tech Stack
+
+- **Angular** 17+ (standalone)
+- **TypeScript**
+- **RxJS**
+- **SCSS**
+- **Docker**
+- **NGINX**
+- **Karma / Jasmine**
+
+---
+
+## 📁 Project Structure
+
+```text
+src/
+├── app/
+│   ├── core/          # Auth, guards, services
+│   ├── features/      # auth, dashboard, admin
+│   ├── shared/        # shared components (navbar)
+│   └── app.routes.ts
+├── environments/
+Dockerfile
+docker-compose.yml
+nginx.conf
 ```
 
-## Building
+---
 
-To build the project run:
+## 🔧 Local Development
 
 ```bash
-ng build
+npm install
+ng serve
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Application available at:
+```
+http://localhost:4200
+```
 
-## Running unit tests
+---
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 🧪 Run Tests
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
+Specific test:
 ```bash
-ng e2e
+ng test --include=src/app/core/auth/auth.service.spec.ts
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+With coverage:
+```bash
+ng test --code-coverage
+```
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🐳 Docker Production
+
+```bash
+docker compose up --build
+```
+
+Application available at:
+```
+http://localhost:8080
+```
+
+---
+
+## 🔌 Backend Integration
+
+This project works **out of the box without a backend** thanks to a mock authentication mode.
+
+### Mock authentication (default)
+```ts
+mockAuth: true
+```
+
+Mock auth is useful for frontend-only development and testing protected routes without requiring a backend.
+
+### Connect a real backend
+1. Set `mockAuth` to `false`
+2. Configure `apiUrl` in `environment.ts`
+3. Implement endpoints:
+   - `POST /auth/login`
+   - `POST /auth/register`
+
+---
+
+## 🎯 Project Focus
+
+This project focuses on:
+- Clean and scalable frontend architecture
+- Testability and maintainability
+- Production-ready deployment practices
+- Real-world Angular patterns rather than tutorial shortcuts
+
+---
+
+## 🖼️ Screenshots
+
+> Coming soon
+
+---
+
+## 👤 Author
+
+**Malika Choubri**  
+Frontend / Full-Stack Developer  
+Angular • React • Docker • NGINX
+
+---
+
+## 📄 License
+
+MIT — free to use, modify, and extend.

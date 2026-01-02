@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <div class="left">
+    <span class="logo">Angular Pro Starter</span>
+  </div>
+
+  <div class="right">
+    <span class="user">
+      {{ user?.email }}
+      <small>({{ user?.role }})</small>
+    </span>
+
+    <button (click)="logout()">Logout</button>
+  </div>
+</nav>
